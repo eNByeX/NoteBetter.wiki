@@ -1,0 +1,23 @@
+This is a list of example JSONs for use with NoteBetter.
+
+## SoniEx2's JSON
+
+    {
+        "blocks": [
+            {
+                "block": "minecraft:enchanting_table",
+                "sound": "minecraft:random.orb"
+            }
+        ],
+        "materials": [
+            {
+                "material_of": "minecraft:iron_block",
+                "sound": "minecraft:note.pling"
+            },
+            {
+                "material_of": "minecraft:anvil",
+                "sound": "minecraft:random.anvil_land"
+            }
+        ],
+        "default": null
+    }
