@@ -7,6 +7,10 @@ This is a list of example JSONs for use with NoteBetter.
             {
                 "block": "minecraft:enchanting_table",
                 "sound": "minecraft:random.orb"
+            },
+            {
+                "block": "minecraft:brewing_stand",
+                "sound": "minecraft:random.pop"
             }
         ],
         "materials": [
