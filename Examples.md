@@ -17,6 +17,10 @@ This is a list of example JSONs for use with NoteBetter.
             {
                 "material_of": "minecraft:anvil",
                 "sound": "minecraft:random.anvil_land"
+            },
+            {
+                "material_of": "minecraft:piston",
+                "sound": "minecraft:tile.piston.out"
             }
         ],
         "default": null
