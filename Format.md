@@ -7,23 +7,38 @@ Here's the configuration file which represents vanilla note blocks:
         ],
         "materials": [
             {
-              "material_of": "minecraft:stone",
-              "sound": "minecraft:note.bd"
+                "material": "minecraft:stone",
+                "sound": {
+                    "name": "minecraft:note.bd",
+                    "volume": 3.0
+                }
             },
             {
-              "material_of": "minecraft:sand",
-              "sound": "minecraft:note.snare"
+                "material": "minecraft:sand",
+                "sound": {
+                    "name": "minecraft:note.snare",
+                    "volume": 3.0
+                }
             },
             {
-              "material_of": "minecraft:glass",
-              "sound": "minecraft:note.hat"
+                "material": "minecraft:glass",
+                "sound": {
+                    "name": "minecraft:note.hat",
+                    "volume": 3.0
+                }
             },
             {
-              "material_of": "minecraft:planks",
-              "sound": "minecraft:note.bassattack"
+                "material": "minecraft:planks",
+                "sound": {
+                    "name": "minecraft:note.bassattack",
+                    "volume": 3.0
+                }
             }
         ],
-        "default": "minecraft:note.harp"
+        "default": {
+            "name": "minecraft:note.harp",
+            "volume": 3.0
+        }
     }
 
 You may omit any of `"blocks"`, `"materials"` or `"default"`, or explicitly set them to `null`.
@@ -34,21 +49,27 @@ The blocks array contains values of the form:
 
     {
         "block": "minecraft:stone",
-        "sound": "minecraft:note.bd"
+        "sound": {
+            "name": "minecraft:note.bd",
+            "volume": 3.0
+        }
     }
 
-The `"block"` is the block name. The `"sound"` is the sound to be played, or `null` if you don't want any sound to be played.
+The `"block"` is the block name. The `"sound"` is the sound to be played, see below.
 
 ## Materials array
 
 The materials array contains values of the form:
 
     {
-        "material_of": "minecraft:stone",
-        "sound": "minecraft:note.bd"
+        "material": "minecraft:stone",
+        "sound": {
+            "name": "minecraft:note.bd",
+            "volume": 3.0
+        }
     }
 
-The `"material_of"` is a block name from which to retrieve the material. The `"sound"` is the sound to be played, or `null` if you don't want any sound to be played.
+The `"material"` is a block name from which to retrieve the material. The `"sound"` is the sound to be played, see below.
 
 For example:
 
@@ -56,9 +77,30 @@ For example:
 
 ## The default sound
 
-The default sound is the sound used when the block isn't on the `"blocks"` array and the material of the block isn't on the `"materials"` array. In vanilla, this is `"minecraft:note.harp"`.
+The default sound is the sound used when the block isn't on the `"blocks"` array and the material of the block isn't on the `"materials"` array. In vanilla, this is `{ "name": "minecraft:note.harp", "volume": 3.0 }`.
 
-Setting this to `null` makes NoteBetter fall back to vanilla note block handling if it doesn't know what to do.
+Setting this to `null` or omitting this key completely makes NoteBetter fall back to vanilla note block handling if it doesn't know what to do.
+
+## Sounds
+
+Sounds can be one of:
+
+- String
+- `null` (except "default" sound)
+- Object
+
+The sound:
+
+    "minecraft:note.harp"
+
+Is the same as:
+
+    {
+        "name": "minecraft.note.harp",
+        "volume": 3.0
+    }
+
+Where `"name"` is a string specifying the sound name to be played (this is the same sound name as in [sounds.json](http://minecraft.gamepedia.com/Sounds.json)), or `null`, in which case no sound will be played, and `"volume"` is a raw Minecraft volume (I don't know how this works, but Minecraft uses 3.0 for notes).
 
 ## Precedence
 
